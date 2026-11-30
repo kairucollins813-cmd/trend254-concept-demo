@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trend 254 Lounge, Naivasha</title>
+<meta name="description" content="Lounge and night club on Moi Road, Naivasha. This week's nights, match screens, the menu and table booking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0A0A0C;
+    --panel: #121117;
+    --card: #18161f;
+    --text: #F4EFE7;
+    --muted: #A9A3B2;
+    --ember: #FFB020;
+    --coral: #FF5A36;
+    --line: rgba(255,255,255,.08);
+    --r: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    font-family: "DM Sans", system-ui, -apple-system, Segoe UI, sans-serif;
+    background: var(--ink); color: var(--text); line-height: 1.5;
+    padding-bottom: 76px; overflow-x: hidden;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+  .display { font-family: "Anton", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: .02em; font-weight: 400; line-height: .95; }
+  .eyebrow { color: var(--ember); font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+  .tbc {
+    display: inline-block; padding: 2px 9px; border-radius: 999px;
+    border: 1px dashed rgba(255,176,32,.6); color: var(--ember); font-size: 12px; font-weight: 700;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px 22px; border-radius: 999px; font-weight: 700; font-size: 15px;
+    text-decoration: none; border: 1.5px solid transparent; cursor: pointer;
+    background: none; color: var(--text); font-family: inherit;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-amber { background: var(--ember); color: var(--ink); box-shadow: 0 0 22px rgba(255,176,32,.40); }
+  .btn-ghost { border-color: var(--line); }
+  .btn-block { width: 100%; }
+  .btn-sm { padding: 11px 16px; font-size: 14px; }
+
+  /* header */
+  header.top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+    transition: background .25s ease, border-color .25s ease;
+    border-bottom: 1px solid transparent;
+  }
+  header.top.scrolled { background: rgba(10,10,12,.92); backdrop-filter: blur(8px); border-bottom-color: var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 12px; }
+  .brand { font-size: 24px; text-decoration: none; }
+  .brand span { color: var(--coral); }
+  .top nav { display: none; gap: 24px; }
+  .top nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+  .top nav a:hover { color: var(--text); }
+  .top .btn { padding: 10px 16px; font-size: 14px; }
+
+  /* hero */
+  .hero {
+    position: relative; min-height: 100vh; min-height: 100svh;
+    display: flex; align-items: flex-end; overflow: hidden;
+    padding: 120px 0 72px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(70% 60% at 75% 0%, rgba(255,90,54,.22), transparent 60%),
+      radial-gradient(60% 60% at 0% 100%, rgba(255,176,32,.16), transparent 60%),
+      linear-gradient(180deg, #0A0A0C 0%, #17100c 70%, #0A0A0C 100%);
+  }
+  .flames { position: absolute; left: 0; right: 0; bottom: 0; height: 70%; pointer-events: none; filter: blur(10px); }
+  .flame {
+    position: absolute; bottom: 0; border-radius: 50% 50% 30% 30% / 70% 70% 30% 30%;
+    background: radial-gradient(ellipse at 50% 85%, #fff4c2 0%, #ffb020 30%, #ff5a36 62%, rgba(255,90,54,0) 75%);
+    transform-origin: 50% 100%; mix-blend-mode: screen;
+    animation: flicker 2.6s ease-in-out infinite alternate;
+  }
+  @keyframes flicker {
+    0% { transform: scaleY(.92) scaleX(1.02); opacity: .75; }
+    50% { transform: scaleY(1.08) scaleX(.96); opacity: 1; }
+    100% { transform: scaleY(.98) scaleX(1.04); opacity: .8; }
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(10,10,12,.2) 0%, rgba(10,10,12,.55) 55%, #0A0A0C 100%);
+  }
+  .hero-inner { position: relative; z-index: 2; }
+  .hero-title { font-size: clamp(96px, 24vw, 240px); margin: 14px 0 18px; text-shadow: 0 0 32px rgba(255,90,54,.5); }
+  .hero-title em { font-style: normal; color: var(--ember); }
+  .tonight { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; margin-bottom: 26px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 12px var(--coral); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* ticker */
+  .ticker { background: var(--ember); color: var(--ink); overflow: hidden; white-space: nowrap; }
+  .ticker-track {
+    display: inline-flex; gap: 0; padding: 12px 0;
+    font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 20px; letter-spacing: .04em;
+    animation: slide 30s linear infinite;
+  }
+  .ticker-track span { padding: 0 22px; }
+  .ticker-track span::after { content: "✦"; margin-left: 44px; font-size: 14px; vertical-align: middle; }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* sections */
+  section { padding: 72px 0; }
+  .sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
+  .sec-head h2 { font-size: clamp(40px, 6vw, 64px); }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; }
+  .grid2 { display: grid; gap: 18px; }
+
+  /* nights */
+  .nights { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 16px 14px; margin: 0 -16px; scrollbar-width: none; }
+  .nights::-webkit-scrollbar { display: none; }
+  .night {
+    flex: 0 0 78%; scroll-snap-align: start; position: relative;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+    padding: 24px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .night-day { font-family: "Anton", sans-serif; font-size: 36px; text-transform: uppercase; line-height: 1; }
+  .night-name { font-size: 19px; }
+  .night .meta { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+  .night .btn { margin-top: auto; }
+  .night.today { border-color: var(--ember); box-shadow: 0 0 30px rgba(255,176,32,.15); }
+  .badge {
+    position: absolute; top: 16px; right: 16px; display: none;
+    background: var(--ember); color: var(--ink); font-size: 11px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px;
+  }
+  .night.today .badge { display: inline-block; }
+  .hint { color: var(--muted); font-size: 13px; margin-top: 16px; }
+
+  /* match nights */
+  .match { position: relative; overflow: hidden; }
+  .match::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(60% 80% at 100% 0%, rgba(255,90,54,.18), transparent 60%);
+  }
+  .match > * { position: relative; }
+  .match h3 { font-size: 26px; margin: 8px 0; }
+  .match .btn { margin-top: 16px; }
+
+  /* booking */
+  form.book { display: grid; gap: 14px; }
+  form.book label { font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
+  form.book select, form.book input {
+    font: inherit; color: var(--text); background: var(--ink);
+    border: 1px solid var(--line); border-radius: 12px; padding: 13px; width: 100%;
+  }
+  form.book .btn { width: 100%; }
+
+  /* menu */
+  .menu-cols { display: grid; gap: 18px; }
+  .menu-col { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; }
+  .menu-col h3 { font-family: "Anton", sans-serif; text-transform: uppercase; font-weight: 400; font-size: 32px; margin-bottom: 12px; }
+  .menu-list { list-style: none; }
+  .menu-list li { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .menu-list li:last-child { border-bottom: 0; }
+  .menu-list li .name { flex: 1; font-weight: 500; }
+  .menu-list li .dots { flex: 1; border-bottom: 1px dotted rgba(255,255,255,.2); transform: translateY(-4px); }
+
+  /* gallery */
+  .gallery { display: grid; gap: 10px; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 120px; }
+  .gal {
+    border-radius: 16px; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 12px;
+    background: linear-gradient(160deg, #1d1828, #4a1f3a); color: var(--muted); font-size: 12px;
+  }
+  .gal span { position: relative; }
+  .gal.g1 { grid-row: span 2; background: linear-gradient(160deg, #3a1420, #b3264f); }
+  .gal.g2 { background: linear-gradient(160deg, #3b2a12, #8a5a12); }
+  .gal.g3 { grid-row: span 2; background: linear-gradient(160deg, #142a33, #1c5e6e); }
+  .gal.g4 { background: linear-gradient(160deg, #1f2a14, #4b6d24); }
+  .gal.g5 { grid-column: span 2; background: linear-gradient(160deg, #241833, #5b3b8a); }
+  .gal.g6 { background: linear-gradient(160deg, #2b1d16, #6b2d1b); }
+  @media (min-width: 720px) { .gallery { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 150px; } }
+
+  /* visit */
+  .visit-title { font-size: clamp(44px, 7vw, 72px); margin: 8px 0 12px; }
+  .hours { list-style: none; margin-top: 12px; }
+  .hours li { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .hours li:last-child { border-bottom: 0; }
+
+  footer { padding: 40px 0 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: center; }
+
+  /* ---- decoration ---- */
+  ::selection { background: var(--ember); color: var(--ink); }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
+    background-image: radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+  main, footer { position: relative; z-index: 1; }
+  footer { background: linear-gradient(180deg, transparent, rgba(255,176,32,.05)); }
+  .brand::before {
+    content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px; vertical-align: middle;
+    border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+    background: linear-gradient(135deg, var(--ember), var(--coral)); box-shadow: 0 0 14px rgba(255,90,54,.7);
+  }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; }
+  .eyebrow::before {
+    content: ""; width: 22px; height: 2px; border-radius: 2px;
+    background: linear-gradient(90deg, var(--ember), var(--coral));
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx, 75%) var(--my, 30%), rgba(255,176,32,.16), transparent 60%);
+  }
+  .sparks { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  .spark {
+    position: absolute; bottom: -12px; border-radius: 50%; opacity: 0;
+    background: var(--ember); box-shadow: 0 0 8px var(--ember);
+    animation-name: rise; animation-timing-function: linear; animation-iteration-count: infinite;
+  }
+  @keyframes rise {
+    0% { transform: translate(0, 0); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translate(24px, -80vh); opacity: 0; }
+  }
+  .hero-title em {
+    background: linear-gradient(90deg, var(--ember), var(--coral), #fff1b8, var(--ember));
+    background-size: 300% auto; -webkit-background-clip: text; background-clip: text;
+    color: transparent; animation: shine 6s linear infinite;
+  }
+  @keyframes shine { to { background-position: 300% center; } }
+  .tonight {
+    padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.05);
+    border: 1px solid var(--line); backdrop-filter: blur(6px);
+  }
+  .dot { animation: pulse 1.6s ease-out infinite; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255,90,54,.7); }
+    70% { box-shadow: 0 0 0 10px rgba(255,90,54,0); }
+    100% { box-shadow: 0 0 0 0 rgba(255,90,54,0); }
+  }
+  .ticker { box-shadow: 0 0 40px rgba(255,176,32,.25); position: relative; z-index: 2; }
+  .btn-amber { position: relative; overflow: hidden; }
+  .btn-amber::after {
+    content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,.55), transparent);
+    transform: skewX(-20deg); transition: left .6s ease;
+  }
+  .btn-amber:hover::after { left: 130%; }
+  .btn-ghost:hover { border-color: rgba(255,176,32,.6); color: var(--ember); }
+  .panel, .menu-col {
+    background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.01)), var(--panel);
+    box-shadow: 0 20px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .night {
+    --accent: var(--ember);
+    overflow: hidden;
+    background: linear-gradient(170deg, rgba(255,255,255,.06), rgba(255,255,255,.01)), var(--card);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .night:nth-child(1) { --accent: #c084fc; }
+  .night:nth-child(2) { --accent: #ff5a36; }
+  .night:nth-child(3) { --accent: #ffb020; }
+  .night:nth-child(4) { --accent: #ff7ab6; }
+  .night:nth-child(5) { --accent: #7dd3fc; }
+  .night::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+  .night .night-day { color: var(--accent); }
+  .night:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,.45); border-color: var(--accent); }
+  .night.today { animation: glow 2.4s ease-in-out infinite alternate; }
+  @keyframes glow {
+    from { box-shadow: 0 0 0 0 rgba(255,176,32,0); }
+    to { box-shadow: 0 0 34px 0 rgba(255,176,32,.28); }
+  }
+  .menu-list li { transition: background .2s ease; }
+  .menu-list li:hover { background: rgba(255,255,255,.03); }
+  .gal {
+    transition: transform .4s ease;
+    box-shadow: 0 12px 30px rgba(0,0,0,.35);
+  }
+  .gal::before {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 2px, transparent 2px 14px);
+  }
+  .gal span { z-index: 1; }
+  .gal:hover { transform: scale(1.02); }
+  .hours li { transition: color .2s ease; }
+  .hours li:hover { color: var(--ember); }
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  .actionbar { box-shadow: 0 -10px 30px rgba(0,0,0,.4); }
+
+  /* mobile action bar */
+  .actionbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    background: rgba(10,10,12,.95); backdrop-filter: blur(8px); border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 16px;
+  }
+  .actionbar .btn { padding: 12px 10px; font-size: 14px; }
+
+  @media (min-width: 720px) {
+    .top nav { display: flex; }
+    .top .btn { display: inline-flex; }
+    .nights { margin: 0; padding: 4px 2px 14px; }
+    .night { flex: 0 0 calc((100% - 28px) / 3); }
+    .grid2 { grid-template-columns: 1fr 1fr; }
+    .menu-cols { grid-template-columns: 1fr 1fr; }
+    .actionbar { display: none; }
+    body { padding-bottom: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .flame, .ticker-track, .spark, .hero-title em, .dot, .night.today { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!--
+  CONCEPT DEMO. Not an official website for Trend 254 Lounge.
+  1. Change WA_NUMBER in the script at the bottom to the club's real WhatsApp number.
+  2. Replace each "TBC" tag with real details (prices, times, fixtures), or remove it.
+  3. Replace the gallery tiles with the photographer's images once the club gives permission.
+-->
+
+<header class="top" id="siteHeader">
+  <div class="wrap">
+    <a class="brand display" href="#top">Trend <span>254</span></a>
+    <nav aria-label="Main">
+      <a href="#nights">This week</a>
+      <a href="#match">Match nights</a>
+      <a href="#menu">Menu</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn-amber" data-wa="Hi, I'd like to book a table at Trend 254.">Book a table</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top" style="padding:0">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="flames" aria-hidden="true">
+      <span class="flame" style="left:2%;width:24%;height:70%;animation-delay:-0.4s"></span>
+      <span class="flame" style="left:20%;width:20%;height:95%;animation-delay:-1.1s"></span>
+      <span class="flame" style="left:38%;width:26%;height:120%;animation-delay:-0.2s"></span>
+      <span class="flame" style="left:58%;width:22%;height:90%;animation-delay:-1.6s"></span>
+      <span class="flame" style="left:76%;width:24%;height:72%;animation-delay:-0.8s"></span>
+    </div>
+    <div class="wrap hero-inner">
+      <div class="eyebrow">Lounge &amp; night club · Moi Road, Naivasha</div>
+      <h1 class="display hero-title">Trend <em>254</em></h1>
+      <p class="tonight"><span class="dot"></span><span id="tonightText">See this week's lineup</span></p>
+      <div class="ctas">
+        <a class="btn btn-amber" data-wa="Hi, I'd like to book a table at Trend 254.">Book a table</a>
+        <a class="btn btn-ghost" href="#nights">See this week</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Ladies Night</span><span>Premium Thursday</span><span>Friday Night Fall Party</span><span>Take Over Saturday</span><span>Social Sunday</span>
+      <span>Ladies Night</span><span>Premium Thursday</span><span>Friday Night Fall Party</span><span>Take Over Saturday</span><span>Social Sunday</span>
+    </div>
+  </div>
+
+  <section id="nights">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Every week</div>
+          <h2 class="display">This week</h2>
+        </div>
+        <p class="muted">Swipe for more</p>
+      </div>
+      <div class="nights" id="nightGrid">
+        <article class="night" data-day="3">
+          <span class="badge">Tonight</span>
+          <div class="night-day">Wednesday</div>
+          <h3 class="night-name">Ladies Night</h3>
+          <p class="meta">Offers <span class="tbc">TBC</span></p>
+          <a class="btn btn-ghost btn-sm" data-wa="Hi, I'd like to book a table for Ladies Night on Wednesday at Trend 254.">Book Wednesday</a>
+        </article>
+        <article class="night" data-day="4">
+          <span class="badge">Tonight</span>
+          <div class="night-day">Thursday</div>
+          <h3 class="night-name">Premium Thursday</h3>
+          <p class="meta">Theme and offers <span class="tbc">TBC</span></p>
+          <a class="btn btn-ghost btn-sm" data-wa="Hi, I'd like to book a table for Premium Thursday at Trend 254.">Book Thursday</a>
+        </article>
+        <article class="night" data-day="5">
+          <span class="badge">Tonight</span>
+          <div class="night-day">Friday</div>
+          <h3 class="night-name">Friday Night Fall Party</h3>
+          <p class="meta">Music by Selector Typus</p>
+          <a class="btn btn-ghost btn-sm" data-wa="Hi, I'd like to book a table for Friday Night Fall Party at Trend 254.">Book Friday</a>
+        </article>
+        <article class="night" data-day="6">
+          <span class="badge">Tonight</span>
+          <div class="night-day">Saturday</div>
+          <h3 class="night-name">Take Over Saturday</h3>
+          <p class="meta">DJ Typus x DJ MK</p>
+          <a class="btn btn-ghost btn-sm" data-wa="Hi, I'd like to book a table for Take Over Saturday at Trend 254.">Book Saturday</a>
+        </article>
+        <article class="night" data-day="0">
+          <span class="badge">Tonight</span>
+          <div class="night-day">Sunday</div>
+          <h3 class="night-name">Social Sunday</h3>
+          <p class="meta">Good food, great music, DJ Typus</p>
+          <a class="btn btn-ghost btn-sm" data-wa="Hi, I'd like to book a table for Social Sunday at Trend 254.">Book Sunday</a>
+        </article>
+      </div>
+      <p class="hint">Monday and Tuesday: add here if the club opens those nights.</p>
+    </div>
+  </section>
+
+  <section id="match" style="padding-top:0">
+    <div class="wrap grid2">
+      <div class="panel match">
+        <div class="eyebrow">Match nights</div>
+        <h3 class="display">Premier League on the big screens</h3>
+        <p class="muted">Book a table for your group and watch the game with the crowd.</p>
+        <p class="muted" style="margin-top:10px">Fixtures <span class="tbc">TBC</span></p>
+        <a class="btn btn-amber" data-wa="Hi, I'd like to book a table for the Premier League match at Trend 254.">Book for the match</a>
+      </div>
+      <div class="panel match">
+        <div class="eyebrow">Group bookings</div>
+        <h3 class="display">Tables for your crew</h3>
+        <p class="muted">Birthdays, send-offs and team nights. Tell us the group size and we'll reserve the table.</p>
+        <p class="muted" style="margin-top:10px">Minimum spend <span class="tbc">TBC</span></p>
+        <a class="btn btn-ghost" data-wa="Hi, I'd like to ask about a group table at Trend 254.">Ask about a group table</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" style="padding-top:0">
+    <div class="wrap grid2">
+      <div>
+        <div class="eyebrow">Book in one tap</div>
+        <h2 class="display visit-title">Pick your night</h2>
+        <p class="muted">Choose the night and group size. WhatsApp opens with your message ready to send.</p>
+      </div>
+      <form class="panel book" id="bookForm">
+        <label>Night
+          <select id="fNight">
+            <option>Wednesday: Ladies Night</option>
+            <option>Thursday: Premium Thursday</option>
+            <option>Friday: Night Fall Party</option>
+            <option>Saturday: Take Over Saturday</option>
+            <option>Sunday: Social Sunday</option>
+          </select>
+        </label>
+        <label>Group size
+          <select id="fGroup">
+            <option>2 people</option>
+            <option>3 to 5 people</option>
+            <option>6 to 10 people</option>
+            <option>More than 10</option>
+          </select>
+        </label>
+        <label>Occasion
+          <select id="fOcc">
+            <option>Drinks and music</option>
+            <option>Birthday or celebration</option>
+            <option>Watching a match</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label>Your name (optional)
+          <input id="fName" type="text" autocomplete="name" placeholder="Your name">
+        </label>
+        <button class="btn btn-amber" type="submit">Send on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="menu" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Eat &amp; drink</div>
+          <h2 class="display">The menu</h2>
+        </div>
+        <p class="muted">Prices <span class="tbc">TBC</span> until the club confirms them</p>
+      </div>
+      <div class="menu-cols">
+        <div class="menu-col">
+          <h3>Grills</h3>
+          <ul class="menu-list">
+            <li><span class="name">Nyama choma platter</span><span class="dots"></span><span class="tbc">TBC</span></li>
+            <li><span class="name">Grilled chicken</span><span class="dots"></span><span class="tbc">TBC</span></li>
+            <li><span class="name">Fish</span><span class="dots"></span><span class="tbc">TBC</span></li>
+            <li><span class="name">Chips and sides</span><span class="dots"></span><span class="tbc">TBC</span></li>
+          </ul>
+        </div>
+        <div class="menu-col">
+          <h3>Drinks</h3>
+          <ul class="menu-list">
+            <li><span class="name">Cocktails</span><span class="dots"></span><span class="tbc">TBC</span></li>
+            <li><span class="name">Whisky and spirits</span><span class="dots"></span><span class="tbc">TBC</span></li>
+            <li><span class="name">Beer</span><span class="dots"></span><span class="tbc">TBC</span></li>
+            <li><span class="name">Soft drinks</span><span class="dots"></span><span class="tbc">TBC</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">The room</div>
+          <h2 class="display">Last weekend</h2>
+        </div>
+      </div>
+      <div class="gallery">
+        <div class="gal g1"><span>Club photo</span></div>
+        <div class="gal g2"><span>Club photo</span></div>
+        <div class="gal g3"><span>Club photo</span></div>
+        <div class="gal g4"><span>Club photo</span></div>
+        <div class="gal g5"><span>Club photo</span></div>
+        <div class="gal g6"><span>Club photo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" style="padding-top:0">
+    <div class="wrap grid2">
+      <div class="panel">
+        <div class="eyebrow">Find us</div>
+        <h2 class="display visit-title">Moi Road</h2>
+        <p class="muted">Naivasha, next to the former Bubbles club. <span class="tbc">Add landmark</span></p>
+        <div class="ctas" style="margin-top:20px">
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Trend+254+Naivasha" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">Opening hours</div>
+        <ul class="hours">
+          <li><span>Monday</span><span class="tbc">TBC</span></li>
+          <li><span>Tuesday</span><span class="tbc">TBC</span></li>
+          <li><span>Wednesday to Thursday</span><span class="tbc">TBC</span></li>
+          <li><span>Friday to Sunday</span><span class="tbc">TBC</span></li>
+        </ul>
+        <div class="ctas" style="margin-top:22px">
+          <a class="btn btn-amber" data-wa="Hi, I'd like to ask about Trend 254.">Chat on WhatsApp</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/trend254viploungenaivasha" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="display" style="font-size:20px;color:var(--text)">Trend <span style="color:var(--coral)">254</span></span>
+    <span>Concept demo. Not an official site. Confirm all details with the club before publishing.</span>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn-ghost" href="#nights">This week</a>
+  <a class="btn btn-amber" data-wa="Hi, I'd like to book a table at Trend 254.">Book</a>
+</nav>
+
+<script>
+  // Change this one line to the club's real WhatsApp number (country code, no plus sign).
+  var WA_NUMBER = '254727210819';
+
+  function waLink(msg) {
+    return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+  }
+
+  // Wire every WhatsApp button to the number above.
+  document.querySelectorAll('[data-wa]').forEach(function (a) {
+    a.href = waLink(a.getAttribute('data-wa'));
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+
+  // Highlight tonight using the visitor's clock (0 = Sunday), and show it in the hero.
+  var names = { 3: 'Ladies Night', 4: 'Premium Thursday', 5: 'Friday Night Fall Party', 6: 'Take Over Saturday', 0: 'Social Sunday' };
+  var today = new Date().getDay();
+  document.querySelectorAll('#nightGrid .night').forEach(function (card) {
+    if (Number(card.dataset.day) === today) card.classList.add('today');
+  });
+  if (names[today]) {
+    document.getElementById('tonightText').textContent = 'Tonight: ' + names[today];
+  } else {
+    document.getElementById('tonightText').textContent = 'Check this week’s lineup';
+  }
+
+  // Rising sparks in the hero (skipped when reduced motion is on).
+  (function () {
+    var hero = document.querySelector('.hero');
+    if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var layer = document.createElement('div');
+    layer.className = 'sparks';
+    layer.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 18; i++) {
+      var s = document.createElement('span');
+      var size = 2 + Math.random() * 4;
+      s.className = 'spark';
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.animationDuration = (3 + Math.random() * 4) + 's';
+      s.style.animationDelay = (-Math.random() * 6) + 's';
+      layer.appendChild(s);
+    }
+    hero.insertBefore(layer, hero.querySelector('.hero-inner'));
+  })();
+
+  // Spotlight that follows the cursor across the hero (mouse only).
+  (function () {
+    var hero = document.querySelector('.hero');
+    if (!hero || !window.matchMedia('(hover: hover)').matches) return;
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  })();
+
+  // Fade sections in as they scroll into view (content stays visible without JS).
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    var items = document.querySelectorAll('.sec-head, .panel, .menu-col, .gal, .hint');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.15 });
+    items.forEach(function (el, i) {
+      el.classList.add('reveal');
+      el.style.transitionDelay = ((i % 4) * 60) + 'ms';
+      io.observe(el);
+    });
+  })();
+
+  // Header turns solid after scrolling.
+  var header = document.getElementById('siteHeader');
+  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Build a ready-to-send booking message from the form.
+  document.getElementById('bookForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var night = document.getElementById('fNight').value;
+    var group = document.getElementById('fGroup').value;
+    var occ = document.getElementById('fOcc').value;
+    var name = document.getElementById('fName').value.trim();
+    var msg = 'Hi, I would like to book a table at Trend 254.\nNight: ' + night +
+              '\nGroup: ' + group + '\nOccasion: ' + occ +
+              (name ? '\nName: ' + name : '');
+    window.open(waLink(msg), '_blank', 'noopener');
+  });
+</script>
+</body>
+</html>
